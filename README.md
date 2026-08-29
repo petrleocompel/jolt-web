@@ -15,7 +15,11 @@ jolt-web/
 ├── screenshots/          # App Store screenshots (add real ones here)
 ├── src/input.css         # Tailwind entry point + Jolt theme tokens
 ├── dist/output.css       # Built CSS (generated; git-ignored)
-├── deploy.sh             # Build CSS + scp to production
+├── Dockerfile            # Build CSS → serve static with nginx
+├── deploy/
+│   ├── docker-compose.yml  # nginx service + Traefik labels (joltremote.eu)
+│   └── nginx.conf          # clean URLs, caching, gzip
+├── .gitlab-ci.yml        # build → container → deploy (mirrors jolt-server)
 └── package.json          # Tailwind v4 CLI build scripts
 ```
 
@@ -50,13 +54,27 @@ After the build the folder is fully static — drop `index.html`, `privacy/`, `s
 
 ## Deployment
 
-```sh
-./deploy.sh
-# or: DEPLOY_HOST=other@host REMOTE_PATH=/some/dir ./deploy.sh
-```
+Same shape as `jolt-server`: GitLab CI builds an **nginx Docker image** with the static
+site baked in, pushes it to the project registry, and a deploy job on the shared `test`
+runner pulls it and brings up the container with **Traefik** labels for
+`joltremote.eu`. See [`.gitlab-ci.yml`](.gitlab-ci.yml) and
+[`deploy/docker-compose.yml`](deploy/docker-compose.yml).
 
-Builds the CSS and `scp`s the site to `/var/data/compose/production/web/jolt/web` on
-`deploy@example.com` by default. Live at `https://joltremote.eu`.
+On every push to `main`: `container` builds + pushes the image, then `deploy to prod`
+runs `docker compose -p jolt_web up -d`. Traefik terminates TLS and routes
+`Host(joltremote.eu)` to the container's published port `7386`.
+
+**Prerequisite (infra, not CI):** `joltremote.eu` must resolve to the deploy host and
+Traefik must be able to issue a cert for it (HTTP-01). The API (`jolt-server`) lives
+separately at `jolt.example.com`.
+
+Build and run the image locally:
+
+```sh
+docker build -t jolt-web .
+docker run --rm -p 8080:80 jolt-web
+# open http://localhost:8080
+```
 
 The App Store Connect URLs are managed by fastlane in the app repo
 (`fastlane/metadata/en-US/`):

@@ -1,0 +1,27 @@
+# Peelco deploy for the Jolt marketing site. TLS is handled by the shared
+# Traefik (via traefik-kop), which reads the labels below off the host — same
+# pattern as jolt-server's deploy/docker-compose.test.yml.
+#
+#   JOLT_WEB_IMAGE=<registry-tag> docker compose -f deploy/docker-compose.yml -p jolt_web up -d
+#
+# traefik-kop routes to a published host port, so nginx (:80) is bound on 7386
+# and the loadbalancer port matches it. 7386 sits alongside jolt-server's 7385.
+services:
+  web:
+    image: ${JOLT_WEB_IMAGE:?set JOLT_WEB_IMAGE to the registry tag}
+    restart: unless-stopped
+    ports:
+      - "7386:80"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.joltweb.rule=Host(`${WEB_HOST:-joltremote.eu}`)"
+      - "traefik.http.routers.joltweb.tls=true"
+      - "traefik.http.routers.joltweb.tls.certresolver=http"
+      - "traefik.http.routers.joltweb.entrypoints=https"
+      - "traefik.http.services.joltweb.loadbalancer.server.scheme=http"
+      - "traefik.http.services.joltweb.loadbalancer.server.port=7386"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:80/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
