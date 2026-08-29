@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Jolt Remote — Control your Pavlok from iPhone</title>
+    <meta
+      name="description"
+      content="An independent iOS companion for Pavlok wearables. Pair over Bluetooth and fire zap, vibration or beep, set on-device alarms, and poke your friends' devices from your phone."
+    />
+    <meta name="theme-color" content="#050608" />
+
+    <link rel="canonical" href="https://joltremote.eu/" />
+
+    <meta property="og:title" content="Jolt Remote" />
+    <meta
+      property="og:description"
+      content="An independent iOS companion for Pavlok wearables — zap, vibe, beep, on-device alarms, and friend pokes over push."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://joltremote.eu/" />
+    <meta property="og:site_name" content="Jolt Remote" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Jolt Remote" />
+    <meta
+      name="twitter:description"
+      content="An independent iOS companion for Pavlok wearables — zap, vibe, beep, on-device alarms, and friend pokes over push."
+    />
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2300e676' d='M13 2 4.5 13.5H11l-1 8.5L19.5 10H13z'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://rsms.me/" />
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+    <link rel="stylesheet" href="./dist/output.css" />
+  </head>
+  <body class="bg-ink-950 text-zinc-100 antialiased">
+    <!-- Header -->
+    <header class="absolute top-0 inset-x-0 z-10">
+      <nav class="mx-auto max-w-6xl px-6 py-5 flex items-center justify-between text-zinc-100">
+        <a href="./index.html" class="flex items-center gap-2 font-semibold tracking-tight">
+          <svg class="size-6 text-jolt-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13z" />
+          </svg>
+          <span>Jolt Remote</span>
+        </a>
+        <ul class="hidden sm:flex items-center gap-7 text-sm text-zinc-300">
+          <li><a class="hover:text-white transition" href="#features">Features</a></li>
+          <li><a class="hover:text-white transition" href="#pokes">Pokes</a></li>
+          <li><a class="hover:text-white transition" href="#how-it-works">How it works</a></li>
+          <li><a class="hover:text-white transition" href="#privacy">Privacy</a></li>
+          <li><a class="hover:text-white transition" href="./privacy/">Privacy policy</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-ink-950 text-zinc-100">
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,theme(colors.jolt.950)_0%,theme(colors.ink.950)_55%,#000_100%)]"
+      ></div>
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 opacity-40 mix-blend-screen"
+        style="background-image: radial-gradient(circle at 22% 28%, rgba(0,230,118,0.18) 0, transparent 42%), radial-gradient(circle at 82% 68%, rgba(0,230,118,0.10) 0, transparent 38%);"
+      ></div>
+
+      <div class="relative mx-auto max-w-6xl px-6 pt-32 pb-24 sm:pt-40 sm:pb-32 grid md:grid-cols-12 gap-12 items-center">
+        <div class="md:col-span-7">
+          <span class="inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 text-xs font-medium uppercase tracking-wider text-jolt-200 ring-1 ring-jolt-400/25">
+            <span class="size-1.5 rounded-full bg-jolt-400 animate-pulse" aria-hidden="true"></span>
+            For Pavlok wearables · iOS &amp; iPadOS
+          </span>
+          <h1 class="mt-6 text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.05] tracking-tight">
+            Your Pavlok,
+            <span class="text-jolt-400">on your terms.</span>
+          </h1>
+          <p class="mt-6 text-lg sm:text-xl text-zinc-300 max-w-2xl">
+            Jolt is an independent companion app for Pavlok wearables. Pair over Bluetooth and
+            fire a zap, vibration or beep at any intensity, set alarms that live on the device
+            itself, and let friends send you a jolt from across the world.
+          </p>
+
+          <div class="mt-10 flex flex-wrap items-center gap-4">
+            <span
+              class="inline-flex items-center gap-3 rounded-2xl bg-white/10 ring-1 ring-white/15 text-zinc-100 px-6 py-3.5 font-semibold"
+            >
+              <svg class="size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16.365 1.43c0 1.14-.42 2.12-1.27 2.93-.86.84-1.9 1.32-2.99 1.23-.15-1.1.32-2.21 1.18-3.03.85-.83 2.02-1.34 3.08-1.13zm3.45 16.36c-.6 1.39-1.32 2.77-2.43 4.04-.97 1.11-2.16 2.36-3.74 2.37-1.55.01-2.05-.92-3.82-.92-1.77 0-2.32.9-3.8.93-1.53.04-2.69-1.21-3.66-2.32-2-2.27-3.53-6.43-1.48-9.24.99-1.36 2.77-2.23 4.68-2.26 1.55-.03 3.02 1.04 3.97 1.04.95 0 2.75-1.28 4.64-1.1.79.03 3 .32 4.41 2.42-3.74 2.05-3.13 7.14 0 8.4-.61 1.39-1.32 2.77-2.43 4.04z" />
+              </svg>
+              <span>
+                <span class="block text-[10px] uppercase tracking-wide font-medium text-zinc-400">Coming soon to the</span>
+                <span class="block text-xl leading-tight">App Store</span>
+              </span>
+            </span>
+            <a
+              href="#features"
+              class="inline-flex items-center gap-2 rounded-2xl bg-jolt-400 text-ink-950 hover:bg-jolt-300 px-5 py-3.5 font-semibold transition"
+            >
+              Explore features
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <p class="mt-8 text-sm text-zinc-500 max-w-md">
+            Independent and unofficial. Not affiliated with, endorsed by, or sponsored by
+            Pavlok Inc. Works with retail Pavlok 2, Pavlok 3 and Shock Clock Max.
+          </p>
+        </div>
+
+        <!-- Phone frame with on-brand launch mock (no screenshots shipped yet) -->
+        <div class="md:col-span-5 relative mx-auto md:mx-0 max-w-xs">
+          <div class="absolute -inset-6 bg-jolt-400/20 blur-3xl rounded-full" aria-hidden="true"></div>
+          <div class="relative rounded-[3rem] bg-ink-800 ring-1 ring-white/10 p-3 shadow-2xl shadow-black/60">
+            <div class="rounded-[2.4rem] overflow-hidden bg-black aspect-[9/19] flex flex-col items-center justify-center gap-6">
+              <svg class="size-24 text-jolt-400 drop-shadow-[0_0_25px_rgba(0,230,118,0.55)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13z" />
+              </svg>
+              <span class="text-zinc-200 font-semibold tracking-tight text-lg">Jolt Remote</span>
+              <span class="text-zinc-500 text-xs uppercase tracking-widest">For Pavlok wearables</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="bg-ink-900 py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Everything the wristband can do, from your pocket.
+          </h2>
+          <p class="mt-4 text-lg text-zinc-400">
+            Jolt speaks your device's own Bluetooth protocol directly — no firmware changes, no
+            middleman. Pair once and every control is a tap away.
+          </p>
+        </div>
+
+        <div class="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="rounded-2xl bg-ink-800 ring-1 ring-white/5 p-7 hover:-translate-y-1 transition">
+            <div class="size-11 rounded-xl bg-jolt-400 text-ink-950 flex items-center justify-center text-xl" aria-hidden="true">⚡</div>
+            <h3 class="mt-5 text-lg font-semibold text-white">Zap, vibe &amp; beep</h3>
+            <p class="mt-2 text-zinc-400 text-sm leading-relaxed">
+              Fire any of the three stimuli with adjustable intensity and repeat count, sized to
+              exactly what your device reports it supports.
+            </p>
+          </article>
+
+          <article class="rounded-2xl bg-ink-800 ring-1 ring-white/5 p-7 hover:-translate-y-1 transition">
+            <div class="size-11 rounded-xl bg-jolt-400 text-ink-950 flex items-center justify-center text-xl" aria-hidden="true">⏰</div>
+            <h3 class="mt-5 text-lg font-semibold text-white">On-device alarms</h3>
+            <p class="mt-2 text-zinc-400 text-sm leading-relaxed">
+              Alarms live on the wearable itself, so they still fire on your wrist even if your
+              phone is off, silenced, or out of range.
+            </p>
+          </article>
+
+          <article class="rounded-2xl bg-ink-800 ring-1 ring-white/5 p-7 hover:-translate-y-1 transition">
+            <div class="size-11 rounded-xl bg-jolt-400 text-ink-950 flex items-center justify-center text-xl" aria-hidden="true">🧩</div>
+            <h3 class="mt-5 text-lg font-semibold text-white">Wake-up guarantee</h3>
+            <p class="mt-2 text-zinc-400 text-sm leading-relaxed">
+              Make an alarm impossible to ignore: solve a puzzle, do jumping jacks, or scan a QR
+              code across the room before it will stop.
+            </p>
+          </article>
+
+          <article class="rounded-2xl bg-ink-800 ring-1 ring-white/5 p-7 hover:-translate-y-1 transition">
+            <div class="size-11 rounded-xl bg-jolt-400 text-ink-950 flex items-center justify-center text-xl" aria-hidden="true">🔘</div>
+            <h3 class="mt-5 text-lg font-semibold text-white">Button, your way</h3>
+            <p class="mt-2 text-zinc-400 text-sm leading-relaxed">
+              Configure what the physical button on the device does, and read live status:
+              battery, firmware version and connection state.
+            </p>
+          </article>
+
+          <article class="rounded-2xl bg-ink-800 ring-1 ring-white/5 p-7 hover:-translate-y-1 transition">
+            <div class="size-11 rounded-xl bg-jolt-400 text-ink-950 flex items-center justify-center text-xl" aria-hidden="true">👋</div>
+            <h3 class="mt-5 text-lg font-semibold text-white">Friends &amp; pokes</h3>
+            <p class="mt-2 text-zinc-400 text-sm leading-relaxed">
+              Add friends, set exactly what each may send you, and let them poke your device from
+              anywhere — delivered as a push. <a class="text-jolt-300 underline" href="#pokes">More below ↓</a>
+            </p>
+          </article>
+
+          <article class="rounded-2xl bg-ink-800 ring-1 ring-white/5 p-7 hover:-translate-y-1 transition">
+            <div class="size-11 rounded-xl bg-jolt-400 text-ink-950 flex items-center justify-center text-xl" aria-hidden="true">🛡️</div>
+            <h3 class="mt-5 text-lg font-semibold text-white">Private &amp; self-hostable</h3>
+            <p class="mt-2 text-zinc-400 text-sm leading-relaxed">
+              No accounts are required to control your own device. The optional friends server is
+              open and can be self-hosted on your own box.
+              <a class="text-jolt-300 underline" href="./privacy/">Read the privacy policy →</a>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pokes highlight -->
+    <section id="pokes" class="bg-ink-950 py-24">
+      <div class="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="text-sm font-semibold text-jolt-400 uppercase tracking-wider">Pokes</span>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Let a friend give you a jolt.
+          </h2>
+          <p class="mt-4 text-lg text-zinc-400">
+            Send a friend a zap, buzz or beep and it arrives on their wrist wherever they are.
+            You stay in control: every friend can only send what you have allowed, and zap
+            intensity is capped to a limit you set.
+          </p>
+          <ul class="mt-6 space-y-3 text-zinc-300">
+            <li class="flex gap-3"><span class="text-jolt-400" aria-hidden="true">✓</span> Per-friend permissions for zap, vibe and beep</li>
+            <li class="flex gap-3"><span class="text-jolt-400" aria-hidden="true">✓</span> Your own intensity cap and cooldown</li>
+            <li class="flex gap-3"><span class="text-jolt-400" aria-hidden="true">✓</span> Delivered over Apple Push — nothing to leave open</li>
+            <li class="flex gap-3"><span class="text-jolt-400" aria-hidden="true">✓</span> A Do-Not-Disturb switch that mutes every incoming poke</li>
+          </ul>
+        </div>
+        <div class="rounded-3xl bg-ink-900 ring-1 ring-white/5 p-8">
+          <ol class="space-y-6">
+            <li class="flex gap-4">
+              <span class="shrink-0 size-9 rounded-full bg-jolt-400 text-ink-950 font-bold flex items-center justify-center">1</span>
+              <p class="text-zinc-300"><span class="text-white font-semibold">A friend taps poke.</span> They pick a stimulus you've allowed and send it.</p>
+            </li>
+            <li class="flex gap-4">
+              <span class="shrink-0 size-9 rounded-full bg-jolt-400 text-ink-950 font-bold flex items-center justify-center">2</span>
+              <p class="text-zinc-300"><span class="text-white font-semibold">The server pushes it.</span> A notification lands on your phone the moment it's sent.</p>
+            </li>
+            <li class="flex gap-4">
+              <span class="shrink-0 size-9 rounded-full bg-jolt-400 text-ink-950 font-bold flex items-center justify-center">3</span>
+              <p class="text-zinc-300"><span class="text-white font-semibold">Your device fires.</span> Jolt relays the stimulus to your paired wearable over Bluetooth.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how-it-works" class="bg-ink-900 py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Three steps to your first jolt.
+          </h2>
+        </div>
+
+        <ol class="mt-14 grid md:grid-cols-3 gap-6">
+          <li class="rounded-2xl bg-ink-800 ring-1 ring-white/5 p-7">
+            <span class="text-sm font-semibold text-jolt-400">Step 1</span>
+            <h3 class="mt-2 text-lg font-semibold text-white">Pair</h3>
+            <p class="mt-2 text-zinc-400 text-sm leading-relaxed">
+              Open Jolt, grant Bluetooth once, and it finds your Pavlok nearby. Pairing is a
+              single tap — no Pavlok account needed to control your own device.
+            </p>
+          </li>
+          <li class="rounded-2xl bg-ink-800 ring-1 ring-white/5 p-7">
+            <span class="text-sm font-semibold text-jolt-400">Step 2</span>
+            <h3 class="mt-2 text-lg font-semibold text-white">Configure</h3>
+            <p class="mt-2 text-zinc-400 text-sm leading-relaxed">
+              Set default intensities, program the button, and add on-device alarms with an
+              optional wake-up guarantee.
+            </p>
+          </li>
+          <li class="rounded-2xl bg-ink-800 ring-1 ring-white/5 p-7">
+            <span class="text-sm font-semibold text-jolt-400">Step 3</span>
+            <h3 class="mt-2 text-lg font-semibold text-white">Jolt</h3>
+            <p class="mt-2 text-zinc-400 text-sm leading-relaxed">
+              Fire a stimulus yourself, or add friends and trade pokes. Everything runs against
+              your device in real time.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Privacy callout -->
+    <section id="privacy" class="bg-ink-950 text-zinc-100 py-20 border-t border-white/5">
+      <div class="mx-auto max-w-4xl px-6 text-center">
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Yours to control, yours to keep.</h2>
+        <p class="mt-5 text-lg text-zinc-400">
+          Controlling your own device needs no account and no server. The friends feature is
+          opt-in, stores only what a poke needs to work, and runs on an open backend you can
+          host yourself.
+        </p>
+        <a
+          href="./privacy/"
+          class="mt-8 inline-flex items-center gap-2 rounded-xl bg-jolt-400 text-ink-950 px-5 py-3 font-semibold hover:bg-jolt-300 transition"
+        >
+          Read the full privacy policy
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-ink-950 text-zinc-400 py-12 border-t border-white/5">
+      <div class="mx-auto max-w-6xl px-6 flex flex-col sm:flex-row justify-between gap-6 text-sm">
+        <div>
+          <p class="font-semibold text-white">Jolt Remote</p>
+          <p class="mt-1">An independent Pavlok companion by <a class="underline hover:text-white" href="https://peelco.cz">Petr Leo Compel</a>.</p>
+          <p class="mt-1 text-zinc-500">Not affiliated with or endorsed by Pavlok Inc.</p>
+        </div>
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 sm:justify-end">
+          <li><a class="hover:text-white" href="./privacy/">Privacy policy</a></li>
+          <li><a class="hover:text-white" href="./support/">Support</a></li>
+          <li><a class="hover:text-white" href="https://peelco.cz">Peelco</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

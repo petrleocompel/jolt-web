@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  /* Jolt electric green — brand accent is 400 (#00E676, from docs/BRAND.md). */
+  --color-jolt-50: #e7fff1;
+  --color-jolt-100: #c3ffdd;
+  --color-jolt-200: #86ffbb;
+  --color-jolt-300: #3dff96;
+  --color-jolt-400: #00e676;
+  --color-jolt-500: #00c264;
+  --color-jolt-600: #009e51;
+  --color-jolt-700: #007a3f;
+  --color-jolt-800: #045f34;
+  --color-jolt-900: #073f24;
+  --color-jolt-950: #022414;
+
+  /* Near-black "ink" surfaces the electric green sits on. */
+  --color-ink-800: #17181c;
+  --color-ink-900: #0d0e11;
+  --color-ink-950: #050608;
+
+  --font-display: "Inter", "SF Pro Display", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", "SF Pro Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Shared styling for the long-form legal/support pages. */
+@utility prose-policy {
+  & h2 {
+    @apply text-2xl font-semibold text-white mt-12 mb-4;
+  }
+  & h3 {
+    @apply text-lg font-semibold text-jolt-200 mt-8 mb-2;
+  }
+  & p {
+    @apply text-zinc-300 leading-relaxed mb-4;
+  }
+  & ul {
+    @apply list-disc pl-6 space-y-2 text-zinc-300 mb-4;
+  }
+  & a {
+    @apply text-jolt-300 underline decoration-jolt-700 underline-offset-2 hover:text-jolt-200;
+  }
+  & strong {
+    @apply text-white;
+  }
+}
