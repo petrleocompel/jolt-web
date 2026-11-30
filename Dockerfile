@@ -1,7 +1,9 @@
 # syntax=docker/dockerfile:1
 
 # Build the Tailwind CSS and assemble the static site.
-FROM node:22-alpine AS build
+# The build stage runs on the builder's own platform: its output is plain
+# files, so a multi-arch image needs no emulation.
+FROM --platform=$BUILDPLATFORM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci

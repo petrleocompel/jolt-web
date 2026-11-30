@@ -4,8 +4,7 @@ Static landing page, privacy policy and support page for **Jolt Remote**, the iP
 iPad and Android app — an independent companion for Pavlok wearables. The pages link to
 all four public repositories: `jolt-ios`, `jolt-android`, `jolt-server` and `jolt-relay`.
 
-Live at **<https://joltremote.eu>** (canonical URLs point there). The GitLab pipeline
-deploys every `main` commit to `joltremote.eu`.
+Live at **<https://joltremote.eu>**.
 
 Three pages, zero JavaScript, styled with **Tailwind CSS v4** via the standalone CLI.
 
@@ -19,9 +18,9 @@ jolt-web/
 ├── dist/output.css       # Built CSS (generated; git-ignored)
 ├── Dockerfile            # Build CSS → serve static with nginx
 ├── deploy/
-│   ├── docker-compose.yml  # nginx service + Traefik labels (joltremote.eu)
+│   ├── docker-compose.yml  # run the published image on port 8080
 │   └── nginx.conf          # clean URLs (…/index.html → …/), caching, gzip
-├── .gitlab-ci.yml        # build → container → deploy (mirrors jolt-server)
+├── .github/workflows/    # CI build check; image to GHCR
 └── package.json          # Tailwind v4 CLI build scripts
 ```
 
@@ -57,19 +56,16 @@ After the build the folder is fully static — drop `index.html`, `privacy/`, `s
 
 ## Deployment
 
-Same shape as `jolt-server`: GitLab CI builds an **nginx Docker image** with the static
-site baked in, pushes it to the project registry, and a deploy job on the shared `test`
-runner pulls it and brings up the container with **Traefik** labels for
-`joltremote.eu`. See [`.gitlab-ci.yml`](.gitlab-ci.yml) and
-[`deploy/docker-compose.yml`](deploy/docker-compose.yml).
+GitHub Actions ([`.github/workflows/docker.yml`](.github/workflows/docker.yml)) build an
+**nginx image** with the static site baked in and publish it as
+`ghcr.io/petrleocompel/jolt-web`, for linux/amd64 and linux/arm64:
 
-On every push to `main`: `container` builds + pushes the image, then `deploy to prod`
-runs `docker compose -p jolt_web up -d`. Traefik terminates TLS and routes
-`Host(joltremote.eu)` to the container's published port `7386`.
+- every push to `main` publishes `latest` and `sha-<commit>`,
+- a `v*` tag also publishes its version.
 
-**Prerequisite (infra, not CI):** `joltremote.eu` must resolve to the deploy host and
-Traefik must be able to issue a cert for it (HTTP-01). The API (`jolt-server`) lives
-separately at `jolt.example.com`.
+joltremote.eu runs `latest`; redeploying means pulling it again. To run it yourself, see
+[`deploy/docker-compose.yml`](deploy/docker-compose.yml): it serves the site on port 8080,
+behind whatever reverse proxy terminates TLS.
 
 Build and run the image locally:
 
@@ -79,18 +75,16 @@ docker run --rm -p 8080:80 jolt-web
 # open http://localhost:8080
 ```
 
-The App Store Connect URLs are managed by fastlane in the app repo
-(`fastlane/metadata/en-US/`):
+The App Store Connect URLs are managed by fastlane in the
+[iOS app repository](https://github.com/petrleocompel/jolt-ios) (`fastlane/metadata/en-US/`):
 
-- `marketing_url.txt` → `https://joltremote.eu`
-- `privacy_url.txt` → `https://joltremote.eu/privacy`
-- `support_url.txt` → `https://joltremote.eu/support`
+- `marketing_url.txt` → `https://joltremote.eu/`
+- `privacy_url.txt` → `https://joltremote.eu/privacy/`
+- `support_url.txt` → `https://joltremote.eu/support/`
 
 ## Screenshots
 
-`screenshots/` is empty for now — the hero uses an on-brand rendered mock rather than a
-placeholder image. Drop real App Store PNGs in here and wire them into a screenshots
-section when v1 assets are final.
+`screenshots/` holds the iPhone screenshots shown on the landing page.
 
 ## Tailwind theme
 

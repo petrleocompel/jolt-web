@@ -1,71 +1,12 @@
-# Peelco GitLab CI — jolt-web (static marketing site).
+# Private GitLab pipeline for jolt-web: checks that the Tailwind build passes.
+# The image is built and published by GitHub Actions
+# (.github/workflows/docker.yml) as ghcr.io/petrleocompel/jolt-web.
 stages:
   - check
-  - build
-  - deploy
 
-variables:
-  NODE_IMAGE: "node:22-alpine"
-
-# Fast feedback: make sure the Tailwind build succeeds before we bother
-# building an image. Runs on every branch and MR.
 build:
   stage: check
-  image: $NODE_IMAGE
+  image: node:22-alpine
   script:
     - npm ci
     - npm run build
-  artifacts:
-    paths:
-      - dist
-    expire_in: 7 days
-
-# Build and push the nginx image (which bakes in the built site). main only.
-container:
-  stage: build
-  needs: [build]
-  image: docker:27
-  services:
-    - docker:27-dind
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-  before_script:
-    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
-  script:
-    - docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" -t "$CI_REGISTRY_IMAGE:latest" .
-    - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
-    - docker push "$CI_REGISTRY_IMAGE:latest"
-
-# Deploys to the box behind the `test` runner — the same host as jolt-server,
-# where the shared Traefik terminates TLS. The image is pulled from the
-# registry, so what ships is exactly what `container` pushed.
-#
-# joltremote.eu must resolve to that host and Traefik must be able to issue a
-# cert for it (http challenge) — a DNS/infra prerequisite, not part of CI.
-deploy to prod:
-  stage: deploy
-  image: docker:27-cli
-  tags:
-    - test
-  needs:
-    - container
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-      when: on_success
-    - when: never
-  environment:
-    name: production
-    url: https://joltremote.eu
-  variables:
-    WEB_HOST: joltremote.eu
-  before_script:
-    - export DOCKER_CLIENT_TIMEOUT=300
-    - export COMPOSE_HTTP_TIMEOUT=300
-    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
-  script:
-    - export JOLT_WEB_IMAGE="$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
-    - cd deploy
-    - docker compose -f docker-compose.yml pull
-    - docker compose -f docker-compose.yml -p jolt_web up -d --remove-orphans
-  after_script:
-    - docker image prune -f
