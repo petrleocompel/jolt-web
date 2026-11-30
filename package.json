@@ -2,7 +2,7 @@
   "name": "jolt-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Marketing landing page, privacy policy and support page for the Jolt Remote iOS app.",
+  "description": "Marketing landing page, privacy policy and support page for the Jolt Remote app (iPhone, iPad and Android).",
   "scripts": {
     "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
     "watch": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",

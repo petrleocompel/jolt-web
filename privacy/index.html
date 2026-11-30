@@ -4,89 +4,136 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Privacy Policy — Jolt Remote</title>
-    <meta name="description" content="Privacy policy for the Jolt Remote iOS app." />
+    <meta name="description" content="Privacy policy for the Jolt Remote app for iPhone, iPad and Android." />
     <meta name="theme-color" content="#050608" />
     <link rel="canonical" href="https://joltremote.eu/privacy/" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2300e676' d='M13 2 4.5 13.5H11l-1 8.5L19.5 10H13z'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://rsms.me/" />
     <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
-    <link rel="stylesheet" href="../dist/output.css" />
+    <link rel="stylesheet" href="/dist/output.css" />
   </head>
   <body class="bg-ink-950 text-zinc-100 antialiased">
     <header class="border-b border-white/5">
       <nav class="mx-auto max-w-3xl px-6 py-5 flex items-center justify-between">
-        <a href="../index.html" class="flex items-center gap-2 font-semibold tracking-tight text-white">
+        <a href="/" class="flex items-center gap-2 font-semibold tracking-tight text-white">
           <svg class="size-6 text-jolt-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13z" />
           </svg>
           <span>Jolt Remote</span>
         </a>
-        <a href="../index.html" class="text-sm text-zinc-400 hover:text-white transition">← Home</a>
+        <a href="/" class="text-sm text-zinc-400 hover:text-white transition">← Home</a>
       </nav>
     </header>
 
     <main class="mx-auto max-w-3xl px-6 py-16">
       <h1 class="text-4xl font-bold tracking-tight text-white">Privacy Policy</h1>
-      <p class="mt-3 text-zinc-400">Last updated: 29 August 2026</p>
+      <p class="mt-3 text-zinc-400">Last updated: 30 November 2026</p>
 
       <div class="prose-policy mt-8">
         <p>
           Jolt Remote ("Jolt", "the app") is an independent companion app for Pavlok wearable
-          devices, published by Petr Leo Compel (Peelco). It is not affiliated with, endorsed by,
-          or sponsored by Pavlok Inc. This policy explains what the app does and does not collect.
+          devices on iPhone, iPad and Android, published by Petr Leo Compel (Peelco). It is not
+          affiliated with, endorsed by, or sponsored by Pavlok Inc. This policy explains what the
+          app does and does not collect, on both platforms.
         </p>
         <p>
           <strong>The short version:</strong> controlling your own device happens entirely on your
-          iPhone or iPad and needs no account. The only data that leaves your device is what you
+          phone or tablet and needs no account. The only data that leaves your device is what you
           opt into when you use the friends feature or sign in to a third-party account.
         </p>
 
         <h2>Stays on your device</h2>
         <p>
-          The following never leaves your phone. It is stored locally (and in your own iCloud
-          backup, if you have one enabled) and is not sent to us:
+          The following never leaves your phone and is not sent to us. On iPhone and iPad it is
+          stored locally and in your own iCloud backup, if you have one enabled. On Android it is
+          stored locally and excluded from Android backups.
         </p>
         <ul>
           <li>Which Pavlok device you have paired, and its Bluetooth identifiers</li>
           <li>Your stimulus settings, button configuration and alarms</li>
-          <li>Device status you read over Bluetooth — battery, firmware, connection state</li>
+          <li>Device status you read over Bluetooth: battery, firmware, connection state</li>
         </ul>
 
         <h2>Permissions the app asks for</h2>
-        <h3>Bluetooth</h3>
+        <h3>Bluetooth (on Android: nearby devices)</h3>
         <p>
           Required to find, pair with and control your Pavlok device. Jolt talks to the device
-          directly; it does not send your device data anywhere.
+          directly; it does not send your device data anywhere. Android 11 and older only allow
+          Bluetooth scanning with the location permission, so Jolt asks for it there. It never
+          reads or stores your location.
         </p>
         <h3>Notifications</h3>
         <p>
-          Used for on-device alarm alerts and, if you use the friends feature, to deliver an
-          incoming poke. You can decline or revoke this in iOS Settings at any time.
+          Used for alarm alerts and, if you use the friends feature, to deliver an incoming poke.
+          You can decline or revoke this in your phone's settings at any time.
+        </p>
+        <h3>Alarms and background connection (Android)</h3>
+        <p>
+          Lets alarms ring on time and over the lock screen, and keeps the Bluetooth link to your
+          device open while the app is in the background. Nothing about this leaves your phone.
         </p>
         <h3>Camera</h3>
         <p>
           Used only if you set up the "scan a QR code" wake-up guarantee for an alarm. Camera
-          frames are processed on-device to read the code and are never stored or transmitted.
+          frames are processed on-device to read the code and are never stored or transmitted by
+          Jolt.
         </p>
 
         <h2>Optional: the Jolt friends account</h2>
         <p>
-          If you choose to create a Jolt account to add friends and trade pokes, our server
-          stores only what that feature needs:
+          If you choose to create a Jolt account to add friends and trade pokes, the Jolt Server
+          you use stores only what that feature needs:
         </p>
         <ul>
           <li>Your email address, chosen handle and display name</li>
-          <li>Your password, stored only as a salted hash — never in plain text</li>
+          <li>Your password, stored only as a salted hash, never in plain text</li>
           <li>Your friends, and the per-friend permissions and limits you set</li>
           <li>A record of pokes sent and received, and their delivery status</li>
-          <li>An Apple Push Notification (APNs) token for each device you sign in on, so a poke can be delivered</li>
+          <li>
+            For each device you sign in on, what is needed to push a poke to it: an Apple Push
+            Notification (APNs) token, or a push relay's token in its place (see below)
+          </li>
         </ul>
         <p>
           A poke push contains the sender's name and the stimulus to fire, so your device can act
           on it immediately. Poke history is retained for a limited period (90 days by default)
-          and pending friend requests expire automatically. The friends backend is open and can be
-          self-hosted, in which case that data lives on the server you or your host operator run,
-          not ours.
+          and pending friend requests expire automatically.
+        </p>
+        <p>
+          The friends server is
+          <a href="https://github.com/petrleocompel/jolt-server">open source</a>, and the app can
+          point at any instance. When you use an instance someone else runs, that data lives on
+          their server and their privacy policy applies.
+        </p>
+
+        <h2>How pokes reach your phone</h2>
+        <h3>iPhone and iPad: Apple Push Notification service</h3>
+        <p>
+          Pokes are delivered through Apple's push service (APNs), either straight from the server
+          or through the Jolt push relay.
+        </p>
+        <h3>Android: Firebase Cloud Messaging</h3>
+        <p>
+          Pokes are delivered through Google's Firebase Cloud Messaging (FCM), always through the
+          Jolt push relay. Google issues your phone an FCM token; the app gives it only to the
+          relay, never to the friends server.
+        </p>
+        <h3>The Jolt push relay</h3>
+        <p>
+          A server without Apple or Google credentials of its own delivers pokes through the
+          public Jolt push relay at <code>relay.joltremote.eu</code>, run by the app's developer.
+          The app registers only with this relay. It sends the relay your device's push token,
+          the app's identifier and your server's ID. On iPhone and iPad it also sends, where the
+          device supports it, an Apple App Attest statement that the request comes from a genuine
+          copy of the app; Android sends no such statement. Your server receives the relay's
+          token instead of the push token, together with a key generated on your device.
+        </p>
+        <p>
+          Pokes are encrypted with that key before they leave the server, so the relay sees which
+          server sent a message, to which registration, whether it was a poke or a test, its size
+          and when it was sent, but not who sent it or what it contains. Signing out revokes the
+          registration and deletes the key. The relay is
+          <a href="https://github.com/petrleocompel/jolt-relay">open source</a> too.
         </p>
 
         <h2>Optional: signing in to a Pavlok account</h2>
@@ -94,7 +141,8 @@
           Jolt can optionally sign in to a first-party Pavlok account on your behalf so you can
           poke your existing Pavlok friends. If you use this, your Pavlok email and password are
           sent only to Pavlok's own API; we never receive or store them. The session token Pavlok
-          returns is kept in your device's Keychain and used only to make requests you initiate.
+          returns is kept in your device's secure storage (the Keychain on iPhone and iPad, the
+          storage encrypted with an Android Keystore key on Android) and used only to make requests you initiate.
         </p>
 
         <h2>What we do not do</h2>
@@ -103,6 +151,12 @@
           <li>No selling or sharing of personal data</li>
           <li>No collection of your location, contacts, or health data</li>
         </ul>
+        <p>
+          On Android, push delivery uses Google's Firebase Cloud Messaging library, and the QR
+          wake-up guarantee uses Google's on-device ML Kit barcode scanner. Google may collect
+          limited diagnostic and usage data through these libraries under its own privacy policy.
+          Jolt adds no analytics of its own.
+        </p>
 
         <h2>Children</h2>
         <p>
@@ -113,16 +167,16 @@
         <h2>Your choices</h2>
         <p>
           You can delete your Jolt account at any time, which removes your profile, friends,
-          permissions and poke history from the server. Revoking notification or Bluetooth
-          permission in iOS Settings disables the corresponding features. Deleting the app removes
-          all locally stored data.
+          permissions and poke history from the server. Revoking a permission in your phone's
+          settings disables the corresponding feature. Deleting the app removes all locally stored
+          data.
         </p>
 
         <h2>Contact</h2>
         <p>
           Questions about this policy or your data? Email
           <a href="mailto:support@peelco.cz">support@peelco.cz</a>, or see the
-          <a href="../support/">support page</a>.
+          <a href="/support/">support page</a>.
         </p>
 
         <h2>Changes</h2>
@@ -135,8 +189,8 @@
 
     <footer class="border-t border-white/5 py-10">
       <div class="mx-auto max-w-3xl px-6 text-sm text-zinc-500 flex flex-wrap gap-x-6 gap-y-2">
-        <a class="hover:text-white" href="../index.html">Home</a>
-        <a class="hover:text-white" href="../support/">Support</a>
+        <a class="hover:text-white" href="/">Home</a>
+        <a class="hover:text-white" href="/support/">Support</a>
         <span>© Peelco</span>
       </div>
     </footer>

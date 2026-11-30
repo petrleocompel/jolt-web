@@ -4,24 +4,24 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Support — Jolt Remote</title>
-    <meta name="description" content="Support and contact for the Jolt Remote iOS app." />
+    <meta name="description" content="Support and contact for the Jolt Remote app for iPhone, iPad and Android." />
     <meta name="theme-color" content="#050608" />
     <link rel="canonical" href="https://joltremote.eu/support/" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2300e676' d='M13 2 4.5 13.5H11l-1 8.5L19.5 10H13z'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://rsms.me/" />
     <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
-    <link rel="stylesheet" href="../dist/output.css" />
+    <link rel="stylesheet" href="/dist/output.css" />
   </head>
   <body class="bg-ink-950 text-zinc-100 antialiased">
     <header class="border-b border-white/5">
       <nav class="mx-auto max-w-3xl px-6 py-5 flex items-center justify-between">
-        <a href="../index.html" class="flex items-center gap-2 font-semibold tracking-tight text-white">
+        <a href="/" class="flex items-center gap-2 font-semibold tracking-tight text-white">
           <svg class="size-6 text-jolt-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13z" />
           </svg>
           <span>Jolt Remote</span>
         </a>
-        <a href="../index.html" class="text-sm text-zinc-400 hover:text-white transition">← Home</a>
+        <a href="/" class="text-sm text-zinc-400 hover:text-white transition">← Home</a>
       </nav>
     </header>
 
@@ -34,15 +34,19 @@
         <p>
           The fastest way to reach us is email:
           <a href="mailto:support@peelco.cz">support@peelco.cz</a>. Include your device
-          model (Pavlok 2, Pavlok 3, or Shock Clock Max), your iOS version, and a short description
-          of what happened — that's usually enough to sort out most issues.
+          model (Pavlok 2, Pavlok 3, or Shock Clock Max), your phone and its iOS or Android version,
+          and a short description of what happened — that's usually enough to sort out most
+          issues. Bugs can also be reported on GitHub, in the
+          <a href="https://github.com/petrleocompel/jolt-ios/issues">iOS</a> or
+          <a href="https://github.com/petrleocompel/jolt-android/issues">Android</a> repository.
         </p>
 
         <h2>Common questions</h2>
         <h3>Jolt can't find my device</h3>
         <p>
           Make sure the device is charged and awake, that Bluetooth is on, and that you granted
-          Jolt the Bluetooth permission (iOS Settings → Jolt). If it was paired to another app,
+          Jolt the Bluetooth permission (iOS: Settings → Jolt; Android: Settings → Apps → Jolt →
+          Permissions → Nearby devices). If it was paired to another app,
           disconnect it there first — a Pavlok can only hold one active connection at a time.
         </p>
         <h3>Do I need an account?</h3>
@@ -57,15 +61,38 @@
           Disturb is off. If your device was out of range or disconnected, the notification still
           arrives, but the stimulus won't fire retroactively.
         </p>
+        <h3>Pokes don't arrive while the app is closed</h3>
+        <p>
+          Check that notifications are allowed for Jolt. On iPhone and iPad pokes come through
+          Apple's push service. On Android they come through Firebase Cloud Messaging, which needs
+          Google Play services; some phones also stop background apps aggressively, so exempt Jolt
+          from battery optimisation. <strong>Settings → Notifications</strong> in the app shows how
+          this phone is registered for pushes.
+        </p>
+        <h3>Can I run my own server?</h3>
+        <p>
+          Yes. The friends server is open source and runs with Docker Compose; see the
+          <a href="https://petrleocompel.github.io/jolt-server/">Jolt Server documentation</a>.
+          Pokes from your server reach both apps through the Jolt push relay, with no Apple or
+          Google account of your own. Point the app at your server in its settings.
+        </p>
         <h3>Is this an official Pavlok app?</h3>
         <p>
           No. Jolt is an independent project and is not affiliated with or endorsed by Pavlok Inc.
           It works with retail devices over their standard Bluetooth interface.
         </p>
+        <h3>Where is the source code?</h3>
+        <p>
+          On GitHub:
+          <a href="https://github.com/petrleocompel/jolt-ios">jolt-ios</a>,
+          <a href="https://github.com/petrleocompel/jolt-android">jolt-android</a>,
+          <a href="https://github.com/petrleocompel/jolt-server">jolt-server</a> and
+          <a href="https://github.com/petrleocompel/jolt-relay">jolt-relay</a>.
+        </p>
 
         <h2>Privacy</h2>
         <p>
-          See the <a href="../privacy/">privacy policy</a> for exactly what the app stores and
+          See the <a href="/privacy/">privacy policy</a> for exactly what the app stores and
           what (if anything) leaves your device.
         </p>
       </div>
@@ -73,8 +100,8 @@
 
     <footer class="border-t border-white/5 py-10">
       <div class="mx-auto max-w-3xl px-6 text-sm text-zinc-500 flex flex-wrap gap-x-6 gap-y-2">
-        <a class="hover:text-white" href="../index.html">Home</a>
-        <a class="hover:text-white" href="../privacy/">Privacy policy</a>
+        <a class="hover:text-white" href="/">Home</a>
+        <a class="hover:text-white" href="/privacy/">Privacy policy</a>
         <span>© Peelco</span>
       </div>
     </footer>

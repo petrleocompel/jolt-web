@@ -1,15 +1,17 @@
 # Jolt Remote — marketing site
 
-Static landing page, privacy policy and support page for the **Jolt Remote** iOS app —
-an independent companion for Pavlok wearables.
+Static landing page, privacy policy and support page for **Jolt Remote**, the iPhone,
+iPad and Android app — an independent companion for Pavlok wearables. The pages link to
+all four public repositories: `jolt-ios`, `jolt-android`, `jolt-server` and `jolt-relay`.
 
-Deployed at **<https://joltremote.eu>**.
+Live at **<https://joltremote.eu>** (canonical URLs point there). The GitLab pipeline
+deploys every `main` commit to `joltremote.eu`.
 
 Three pages, zero JavaScript, styled with **Tailwind CSS v4** via the standalone CLI.
 
 ```
 jolt-web/
-├── index.html            # Landing page (hero + features + pokes + how-it-works)
+├── index.html            # Landing page (hero, features, pokes, notifications, open source)
 ├── privacy/index.html    # Privacy policy      → served at /privacy/
 ├── support/index.html    # Support page        → served at /support/
 ├── screenshots/          # App Store screenshots (add real ones here)
@@ -18,7 +20,7 @@ jolt-web/
 ├── Dockerfile            # Build CSS → serve static with nginx
 ├── deploy/
 │   ├── docker-compose.yml  # nginx service + Traefik labels (joltremote.eu)
-│   └── nginx.conf          # clean URLs, caching, gzip
+│   └── nginx.conf          # clean URLs (…/index.html → …/), caching, gzip
 ├── .gitlab-ci.yml        # build → container → deploy (mirrors jolt-server)
 └── package.json          # Tailwind v4 CLI build scripts
 ```
@@ -40,8 +42,9 @@ npm install
 npm run dev      # tailwind watcher, rebuilds dist/output.css on save
 ```
 
-Then open `index.html` (or `privacy/index.html`, `support/index.html`) directly, or with
-any static server (`npx serve .`, `python3 -m http.server`, etc.).
+Then serve the folder with any static server (`npx serve .`, `python3 -m http.server`,
+etc.). Links and assets are root-relative (`/`, `/privacy/`, `/dist/output.css`), so opening
+the files straight from disk does not work.
 
 ## Build for production
 
